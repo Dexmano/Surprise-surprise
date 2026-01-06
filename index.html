@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heyy Lulu 💖🍋</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(180deg, #ffd6e8, #fff6cc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .message {
+      font-size: 2.2rem;
+      color: #ff4f9a;
+      z-index: 10;
+      padding: 20px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .falling {
+      position: fixed;
+      top: -50px;
+      font-size: 28px;
+      animation: fall linear infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      from {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.9;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="msg1" class="message">
+    Heyy Lulu 🥰😊
+  </div>
+
+  <div id="msg2" class="message hidden">
+    Just wanted to let you know you're always beautiful<br />
+    and keep being the sweet person you are. 💕✨<br /><br />
+    🫶🫰🫶
+  </div>
+
+  <script>
+    const emojis = ['💖', '🍋', '💛', '💗'];
+
+    function createFalling() {
+      const el = document.createElement('div');
+      el.classList.add('falling');
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = 4 + Math.random() * 4 + 's';
+      el.style.fontSize = 20 + Math.random() * 20 + 'px';
+      document.body.appendChild(el);
+
+      setTimeout(() => {
+        el.remove();
+      }, 8000);
+    }
+
+    setInterval(createFalling, 250);
+
+    let clicked = false;
+    document.body.addEventListener('click', () => {
+      if (!clicked) {
+        clicked = true;
+        document.getElementById('msg1').classList.add('hidden');
+        document.getElementById('msg2').classList.remove('hidden');
+      }
+    });
+  </script>
+
+</body>
+</html>
